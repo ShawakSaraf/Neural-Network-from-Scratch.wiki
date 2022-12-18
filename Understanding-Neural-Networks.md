@@ -22,7 +22,7 @@ You can see, there's an input layer with some neurons, connected to the neurons 
 
 The lines are the connections and the thickness of the line shows the weight or importance of the connection (these visualizations of neural networks are there just as a device, to be able to understand and think about them. In actual code, all these relationships, the connections, and neurons are represented as a Tensor — n-dimensional array — due to computational efficiency). Except for the input layer, each layer also has an activation function (not visualized in the figure), which, depending on the input, tells the neurons to be more active or less active. The more active a neuron is, the bigger its output to the next layer, and that helps the network make some decisions rather than others from the output space or domain. 
 
-#### what does the activation of a neuron means?    
+#### What does the activation of a neuron means?    
 Let's take a simple example, let's say we have a neural network that is trained to classify whether an image of the face of a coin is showing heads or tails. Now let's input an image showing heads. When the image data reaches the hidden layers, the neurons that learned the patterns in the image of heads get stimulated by the data and light up (more active), and neurons that learned the patterns of the tails quiet down (less active). These activations flow through all the hidden layers. Once it reaches the output layer (which has two neurons, one for heads and one for tails), the neuron that outputs heads is active and the tails one is inactive. Finally, the network will output heads. This is how the activation of neurons helps a neural network make predictions.  
 I know that was a trivial example, but to get an intuitive sense of what happens inside the network when input is given, and what the activation of a neuron means, I think it did the job just fine.
 
@@ -64,7 +64,7 @@ So we input the data, which stimulates relevant neurons and they become active a
 #### But what does it mean to train a neural network?    
 Well, we train the network to find the values of the weights of the connections and biases so that we get the desired output.  
 
-#### And how do we do that?  
+**And how do we do that?**  
 In our dataset, we've got two things, the data (eg. images of cats) and the labels (color of the cats). The labels are the desired output we want from the network, they're the ground truth. When we input a piece of data and label from the dataset, the network outputs a prediction, a function then compares the label to the prediction, and tells the network how to change its weights and biases so that the prediction gets closer to the actual label. We call it the Cost or Loss function. The closer the output of the loss function is to zero, the closer the predictions are to the labels.  
 Let's explore the job of the *Loss function*.
 
