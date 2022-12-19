@@ -10,8 +10,9 @@ Let's dive deeper into the world of neural networks.
 <img src="https://i.imgur.com/XvGNrA1.png" width=85% height=85%/>
 </p>
 
-A neural network is a function approximator. Just like a mathematical function, it takes in an input, does some calculations on it, and outputs the result. On some level, your brain does the same thing. It takes pressure waves as input and spits out the perception of sound. Electromagnetic radiation goes in, an image comes out. So in a sense, the brain is a very competent and precise function approximator too!  
-This is where the term *"Neural Network"* comes in. I'll just leave it at that before I romanticize the notion of neural networks even more.  
+A neural network is a function approximator. Just like a mathematical function, it takes in an input, does some calculations on it, and outputs the result.   
+  On some level, our brain does the same thing. It takes pressure waves as input and spits out the perception of sound. Electromagnetic radiation goes in, an image comes out. So in a sense, the brain is a very competent and precise function approximator too!  
+This is where the term *"Neural Network"* comes in. I'll just leave it at that before I romanticize this notion even more.  
 
 A more technical definition is, a basic neural network is composed of multiple layers of interconnected nodes called "neurons", where each layer is fully connected to the next, i.e. each neuron in one layer is connected with every neuron in the next layer. So each neuron in a layer receives inputs from neurons in the previous layer, performs a simple calculation on that input, and passes the result (its output) to the next layer. By flowing the input data through many layers with multiple neurons, a neural network can learn to recognize complex patterns and make predictions or decisions based on that data.
 <p>
@@ -20,19 +21,25 @@ A more technical definition is, a basic neural network is composed of multiple l
 
 You can see, there's an input layer with some neurons, connected to the neurons in the first hidden layer (they're called hidden layers because their internal structure is not visible when we examine the neural network), that first hidden layer itself is connected to the neurons of the second hidden layer. And finally, the second hidden layer is connected to the output layer.  
 
-The lines are the connections and the thickness of the line shows the weight or importance of the connection (these visualizations of neural networks are there just as a device, to be able to understand and think about them. In actual code, all these relationships, the connections, and neurons are represented as a Tensor — n-dimensional array — due to computational efficiency). Except for the input layer, each layer also has an activation function (not visualized in the figure), which, depending on the input, tells the neurons to be more active or less active. The more active a neuron is, the bigger its output to the next layer, and that helps the network make some decisions rather than others from the output space or domain. 
+The lines are the connections and the thickness of the line shows the weight or importance of the connection. 
+
+> These visualizations of neural networks are there just as a device, to be able to understand and think about them. In actual code, all these relationships, the connections (weights), and neurons are just numerical values, represented as a Tensor (n-dimensional array).  
+
+Except for the input layer, each layer also has an activation function (not visualized in the figure), which takes in the relevant variables (like weights and the activation of the neurons in the previous layer), and causes the neurons to be more or less active. The more active a neuron is, the bigger its output to the next layer, and that helps the network make some decisions rather than others from the output space. 
 
 #### What does the activation of a neuron means?    
-Let's take a simple example, let's say we have a neural network that is trained to classify whether an image of the face of a coin is showing heads or tails. Now let's input an image showing heads. When the image data reaches the hidden layers, the neurons that learned the patterns in the image of heads get stimulated by the data and light up (more active), and neurons that learned the patterns of the tails quiet down (less active). These activations flow through all the hidden layers. Once it reaches the output layer (which has two neurons, one for heads and one for tails), the neuron that outputs heads is active and the tails one is inactive. Finally, the network will output heads. This is how the activation of neurons helps a neural network make predictions.  
+Let's take a simple example, let's say we have a neural network that is trained to classify whether an image of the face of a coin is showing heads or tails. Now let's input an image showing heads. When the image data reaches the hidden layers, the neurons that learned the patterns in the image of heads get stimulated by the data and light up (more active), and neurons that learned the patterns of the tails quiet down (less active). These activations flow through all the hidden layers. Once it reaches the output layer (which has two neurons, one for heads and one for tails), the neuron that outputs heads is active and the tails one is inactive. Finally, the network will output heads. This is how the activation of neurons helps a neural network make predictions.
+
+> To be more precise, the learned values of weights (connections) affect the activation function, which outputs a value, that is the activation of the neuron.  
+
 I know that was a trivial example, but to get an intuitive sense of what happens inside the network when input is given, and what the activation of a neuron means, I think it did the job just fine.
 
 I talked a lot about *the activation of neurons*, but now let's see how to calculate it mathematically.  
-If you find the symbols below a little bit confusing, don't worry I'm right there with you. I too was confused. Just skim past them and come back later. I bet you won't find them as confusing the second time.
+> If you find something a little confusing below, don't worry, I'm right there with you. I too was confused. Just skim past it and come back later. I bet you won't find it as confusing the second time.
 
 Here to the right, we have a simple network with an input layer, a hidden layer, and an output layer with one neuron each.  We're going to write the expression to calculate the activation of the output neuron.  
-<img align="right" src="https://i.imgur.com/49vVwhe.png" width=45% height=45%/>
-
 let's denote,
+<img align="right" src="https://i.imgur.com/49vVwhe.png" width=45% height=45%/>
    - *Weights* by '**$w$**'.  
    - *Bias* by '**$b$**' (this is another variable  
     a neuron has that helps it learn).  
@@ -53,16 +60,20 @@ We can further generalize the expression to calculate the activations of neurons
 
 As you can see, the activation of a neuron in layer ( $l$ ) is the weighted sum of all activations in the previous layer ( $l-1$ ) plus the bias term, passed through an activation function that normalizes it, i.e. squeeze it down to a range between 0 and 1 or -1 and 1, depending upon what activation function we use. This is done so that the output doesn't get out of control due to all the summed-up multiplications.
 
-This means that the activation of a neuron in a layer is dependent upon the activations of all neurons in the previous layer. The output is dependent upon the activation of the last hidden layer, and its activation is dependent upon the second last layer, and so on.  
-While training the network, neurons that are active together often, form a connection. The saying, "Neurons that fire together, wire together.", for the biological neurons applies here too. And *Learning* is remembering the patterns of those connections relative to the input while training so that when the network encounters some input that resembles the learned patterns, it can make predictions based on the neuron's activations.
+The activation of a neuron is a juggling act between the activations of neurons in the previous layer, the weights connecting them, and the bias of the neuron.  
+This also means that the activation of a neuron is dependent upon the activations of all neurons in the previous layer. The output is dependent upon the activation of the last hidden layer, and its activation is dependent upon the second last layer, and so on.  
 
-This is how you and I learn too, As a kid when you saw some color, you heard someone say "Red", and your brain did the necessary changes to your neural circuit's activation patterns, and now you know what "Red" means.  
-This is how you're learning right now, but I digress.  
+While training the network, neurons that are active together often, form a microcosm of connections (the value of the weights of the connections between them increases). The saying, "Neurons that fire together, wire together.", for the biological neurons applies here too. 
 
-So we input the data, which stimulates relevant neurons and they become active and output the result. If the network is trained on a dataset similar to or related to the input, that result is meaningful to us.
+And *Learning* is remembering the patterns of those connections relative to the input data while training so that when the network encounters some input that resembles the learned patterns, it can make predictions based on the neuronal activations.
+
+> This is how you and I learn too. As a kid when we saw some color, we heard someone say "Red", and our brain did the necessary changes to the neural circuit's activation patterns, and now we know what "Red" means.  
+This is how we're learning right now, but I digress.  
+
+So we input some data into a neural network, which stimulates relevant neurons, they become active and output the prediction. If the network is trained on a dataset similar to or related to the input, that prediction is meaningful to us.
 
 #### But what does it mean to train a neural network?    
-Well, we train the network to find the values of the weights of the connections and biases so that we get the desired output.  
+Well, we train a neural network to find the particular values of the variables, so that its predictions result in something of significance to us.  
 
 **And how do we do that?**  
 In our dataset, we've got two things, the data (eg. images of cats) and the labels (color of the cats). The labels are the desired output we want from the network, they're the ground truth. When we input a piece of data and label from the dataset, the network outputs a prediction, a function then compares the label to the prediction, and tells the network how to change its weights and biases so that the prediction gets closer to the actual label. We call it the Cost or Loss function. The closer the output of the loss function is to zero, the closer the predictions are to the labels.  
@@ -104,7 +115,7 @@ But For the aficionados out there, here are the necessary equations used in the 
    - Error delta ( $\delta$ ) of loss function relative to the last layer ( $L$ ),
    **$$\delta^{L} = \bigtriangledown_a C\odot\sigma'(z^L)$$**  
 
-   - Error delta ( $\delta$ ) of loss function relative to other layer ( $l$ ),
+   - Error delta ( $\delta$ ) of loss function relative to other layers ( $l$ ),
    **$$\delta^{l} = \Big(\ (\ w^{l+1}\ )^T \delta^{l+1}\ \Big)\odot\sigma'(z^l)$$**  
 
    - Partial derivative of the Loss function ( $\partial C$ ) relative to the bias of the neuron in the index, $j$, of layer, $l$ ( $\partial b^l_j$ ),
@@ -113,7 +124,8 @@ But For the aficionados out there, here are the necessary equations used in the 
    - Partial derivative of the Loss function ( $\partial C$ ) relative to the weight of the neuron in the index, $jk$, of layer, $l$ ( $\partial w^l_{jk}$ ),
    **$$\frac{\partial C}{\partial w^l_{jk}} = a^{l-1}_k\ \delta^{l}_j $$**
 
-I know I just threw a lot of cryptic symbols upon you, but these equations are the beating heart of any neural network. If you're familiar with calculus, they're quite straightforward to derive. But if not, it can be hard to parse them. It's like when you first time see a language written that you don't speak, all the symbols seem gibberish, and that's ok. You can always learn that language if you want.
+I know I just threw a lot of cryptic symbols upon you but these equations are the beating heart of any neural network.  
+It's like when you first time see a language written that you don't speak, all the symbols seem gibberish, and that's ok. You can always learn that language if you want.
 
 If you really want a deeper sense of the mathematics of neural networks, I highly recommend going through the book, ["Neural Networks and Deep Learning"](http://neuralnetworksanddeeplearning.com/) by Michael Nielsen, and the YouTube series, ["Neural Networks"](https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) by 3blue1brown. It's Chef's kiss.
 
@@ -121,9 +133,14 @@ If you really want a deeper sense of the mathematics of neural networks, I highl
 
 Theoretically, these basic neural networks are capable of approximating any function given enough neurons, but due to computing implications, as a problem gets more and more complex, we've to come up with smart and efficient architectures to solve it.
 
-To me, It's beautiful how a neural network can perform complex tasks such as image recognition, natural language processing, and generative art. But at the heart of it are just these elegant algorithms doing their job.  
-All the variables in a network are like ants. On their own, they're worth nothing. But when they come together, that's when the magic happens.
+To me, It's beautiful how a neural network can perform complex tasks such as image recognition, natural language processing, and generative art.  
+But at the heart of it are just these elegant algorithms, beating.  
 
-**And that is what makes a neural network tick.**  
+All the variables are like ants.  
+On their own, they're worth nothing.  
+But when they come together, the magic happens.
 
-I hope you had a great time reading, and most importantly, I hope I was able to pull you into the beautiful world of Neural Networks.  
+**And that is what makes a Neural Network tick.**  
+
+I hope you had a great time reading.  
+And most importantly, I hope I was able to pull you into the fascinating world of Neural Networks.  
