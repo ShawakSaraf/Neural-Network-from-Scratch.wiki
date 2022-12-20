@@ -1,4 +1,4 @@
-Machine learning is everywhere these days, from how google assistant answers you, to how youtube recommends a video it thinks you'd like to watch. From note-taking software to medical diagnosis. Instagram uses it to choose what posts to show you first. As I said, everywhere. I don't know why, but it always intimidated me. How can a machine learn? Like "learn" learn, and not just memorize everything bit by bit as a hard drive does and follow the hard-coded instructions like a CPU does.  
+Machine learning is everywhere these days, from how google assistant answers you, to how youtube recommends a video it thinks you'd like to watch. From note-taking software to medical diagnosis. Instagram uses it to choose what posts to show you first. As I said, everywhere. I don't know why but it always intimidated me. How can a machine learn? Like "learn" learn and not just memorize everything bit by bit as a hard drive does, or follow the hard-coded instructions like a CPU does.  
 But you know what? When I finally exposed myself to it, I found the idea of a machine, learning, really simplistic in its essence.
 
 *"Machine Learning"* is an umbrella term, a tree with sprawling branches of different algorithms, and neural networks are one of them, a very important one I might add. Designed to mimic the way the human brain processes information. It does this by simulating the behavior of the neurons, which are the building blocks of the brain.  
@@ -11,7 +11,7 @@ Let's dive deeper into the world of neural networks.
 <img src="https://i.imgur.com/XvGNrA1.png" width=85% height=85%/>
 </p>
 
-Neural networks are function approximators. Just like a mathematical function, they takes in an input, does some calculations on it, and output the result.   
+Neural networks are function approximators. Just like a mathematical function, they take in an input, do some calculations on it, and output the result.   
   On some level, our brain does the same thing. It takes pressure waves as input and spits out the perception of sound. Electromagnetic radiation goes in, an image comes out. So in a sense, the brain is a very competent and precise function approximator too!  
 This is where the term *"Neural Network"* comes in. I'll just leave it at that before I romanticize this notion even more.  
 
@@ -20,7 +20,7 @@ A more technical definition is, a basic neural network is composed of multiple l
 <img align="left" src="https://i.imgur.com/OmfVm0u.png" width=50% height=50%/>
 <p>
 
-You can see in the figure to the left, there's an input layer with some neurons, connected to the neurons in the first hidden layer (they're called hidden layers because their internal structure is not visible when we examine the neural network), that first hidden layer itself is connected to the neurons of the second hidden layer. And finally, the second hidden layer is connected to the output layer.  
+You can see in the figure to the left, there's an input layer with some neurons connected to the neurons in the first hidden layer (they're called hidden layers because their internal structure is not visible when we examine the neural network), that first hidden layer itself is connected to the neurons in the second hidden layer. And finally, the second hidden layer is connected to the output layer. The network is *fully-connected*.
 
 The lines are the connections and the thickness of the line shows the weight or importance of the connection. 
 
@@ -29,7 +29,7 @@ The lines are the connections and the thickness of the line shows the weight or 
 Except for the input layer, each layer also has an activation function (not visualized in the figure), which takes in the relevant variables (like weights and the activation of the neurons in the previous layer), and causes the neurons to be more or less active. The more active a neuron is, the bigger its output to the next layer, and that helps the network make some decisions rather than others from the output space. 
 
 #### What does the activation of a neuron means?    
-Let's take a simple example, let's say we have a neural network that is trained to classify whether an image of the face of a coin is showing heads or tails. Now let's input an image showing heads. When the image data reaches the hidden layers, the neurons that learned the patterns in the image of heads get stimulated by the data and light up (more active), and neurons that learned the patterns of the tails quiet down (less active). These activations flow through all the hidden layers. Once it reaches the output layer (which has two neurons, one for heads and one for tails), the neuron that outputs heads is active and the tails one is inactive. Finally, the network will output heads. This is how the activation of neurons helps a neural network make predictions.
+Let's take a simple example, let's say we have a neural network that is trained to classify whether an image of the face of a coin is showing heads or tails. Now let's input an image showing heads. When the image data reaches the hidden layers, the neurons that learned the patterns of the image showing heads get stimulated by the data and light up (more active), and neurons that learned the patterns of the tails quiet down (less active). These activations flow through all the hidden layers. Once it reaches the output layer (which has two neurons, one for heads and one for tails), the neuron that outputs heads is significantly more active than the one that outputs tails. Finally, the network compares both output neurons for max activation value and outputs heads. This is how the activation of neurons helps a neural network make predictions.
 
 > To be more precise, the learned values of weights (connections) affect the activation function, which outputs a value, that is the activation of the neuron.  
 
@@ -38,7 +38,7 @@ I know that was a trivial example, but to get an intuitive sense of what happens
 I talked a lot about *the activation of neurons*, but now let's see how to calculate it mathematically.  
 > If you find something a little confusing below, don't worry, I'm right there with you. I too was confused. Just skim past it and come back later. I bet you won't find it as confusing the second time.
 
-Here to the right, we have a simple network with an input layer, a hidden layer, and an output layer with one neuron each.  We're going to write the expression to calculate the activation of the output neuron.  
+Here to the right, we have a simple network with an input layer, a hidden layer, and an output layer with one neuron each.  
 let's denote,
 <img align="right" src="https://i.imgur.com/49vVwhe.png" width=45% height=45%/>
    - *Weights* by '**$w$**'.  
@@ -86,16 +86,14 @@ Let's explore the training of a neural network.
 <img align="right" src="https://user-images.githubusercontent.com/74816223/207776057-b5fddc2b-535b-4962-9bae-548c69cf21ed.gif" width=40% height=40%/>
 </p>
 
-Think of the loss function as a mountain range, and you as a hiker traveling through it. You want to reach the lowest point of a valley, so you follow the steepest downhill path, the path that will take you to that point fastest. In the world of neural networks, this is called, *Gradient Descent*.  
+Think of the loss function as a mountain range, and you as a hiker traveling through it. You want to reach the lowest point of a valley which also is the lowest point in the mountain range, so you follow the steepest downhill path, the path that will take you to that point fastest.  
+In the world of neural networks, this is called, *Gradient Descent*.  
 
-While training, the network tries to find the steepest downhill path on the valley of the loss function. In its pursuit, the network has to find the weights, and biases that will take the predictions closer to the labels, because then the output of the loss function will be close to zero. The bottom of the valley is reached. In effect, that'll make the network's predictions better and better as they get closer to the labels.  
+While training, the network tries to find the steepest downhill path on the valley of the loss function. In its pursuit, the network has to find the weights, and biases that will take the predictions closer to the labels, because then the output of the loss function will be close to zero. The bottom of the valley is reached. The byproduct of this process is that the network's predictions get better and better as they get closer to the labels.  
 
-This whole job is done by the optimizer, which uses the gradient descent method we just talked about.
-To make this computationally efficient, for each epoch (training session) we choose some random points on the mountain range and try to find the valley with the lowest point, i.e. take random batches out of the training data, feed it into the optimizer, to find the lowest point in the loss function, which then helps network change its variables in the right direction.  
+This whole job is done by the optimizer, which uses the gradient descent method we just talked about. And this is what optimization of a neural network means, finding the best weights and biases relative to the dataset to improve the predictions.
 
-This is what optimization of a neural network means, finding the best weights and biases relative to the dataset.
-
-We can boil down the training into two algorithms, forward and backward propagation.
+There're two algorithms that help a neural network optimize itself, forward and backward propagation.
 
 ### • Forward-Propagation 
 
