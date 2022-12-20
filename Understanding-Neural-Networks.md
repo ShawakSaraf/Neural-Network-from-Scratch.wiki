@@ -1,6 +1,7 @@
-Machine learning (ML) is everywhere these days, from how google assistant answers you, to how youtube recommends a video it thinks you'd like to watch. From note-taking software to medical diagnosis. Instagram uses ML to choose what posts to show you first. As I said, everywhere. I used to be intimidated by the term "ML", I used to think "this is something way ahead of my league". But when I finally exposed myself to it, I found the idea of a machine, learning, really simplistic in its essence.
+Machine learning is everywhere these days, from how google assistant answers you, to how youtube recommends a video it thinks you'd like to watch. From note-taking software to medical diagnosis. Instagram uses it to choose what posts to show you first. As I said, everywhere. I don't know why, but it always intimidated me. How can a machine learn? Like "learn" learn, and not just memorize everything bit by bit as a hard drive does and follow the hard-coded instructions like a CPU does.  
+But you know what? When I finally exposed myself to it, I found the idea of a machine, learning, really simplistic in its essence.
 
-*"Machine Learning"* is an umbrella term, a tree with sprawling branches of different algorithms, and a neural network is one of them, a very important one I might add. Designed to mimic the way the human brain processes information. It does this by simulating the behavior of the neurons, which are the building blocks of the brain.  
+*"Machine Learning"* is an umbrella term, a tree with sprawling branches of different algorithms, and neural networks are one of them, a very important one I might add. Designed to mimic the way the human brain processes information. It does this by simulating the behavior of the neurons, which are the building blocks of the brain.  
 
 Let's dive deeper into the world of neural networks. 
 
@@ -10,7 +11,7 @@ Let's dive deeper into the world of neural networks.
 <img src="https://i.imgur.com/XvGNrA1.png" width=85% height=85%/>
 </p>
 
-A neural network is a function approximator. Just like a mathematical function, it takes in an input, does some calculations on it, and outputs the result.   
+Neural networks are function approximators. Just like a mathematical function, they takes in an input, does some calculations on it, and output the result.   
   On some level, our brain does the same thing. It takes pressure waves as input and spits out the perception of sound. Electromagnetic radiation goes in, an image comes out. So in a sense, the brain is a very competent and precise function approximator too!  
 This is where the term *"Neural Network"* comes in. I'll just leave it at that before I romanticize this notion even more.  
 
@@ -19,7 +20,7 @@ A more technical definition is, a basic neural network is composed of multiple l
 <img align="left" src="https://i.imgur.com/OmfVm0u.png" width=50% height=50%/>
 <p>
 
-You can see, there's an input layer with some neurons, connected to the neurons in the first hidden layer (they're called hidden layers because their internal structure is not visible when we examine the neural network), that first hidden layer itself is connected to the neurons of the second hidden layer. And finally, the second hidden layer is connected to the output layer.  
+You can see in the figure to the left, there's an input layer with some neurons, connected to the neurons in the first hidden layer (they're called hidden layers because their internal structure is not visible when we examine the neural network), that first hidden layer itself is connected to the neurons of the second hidden layer. And finally, the second hidden layer is connected to the output layer.  
 
 The lines are the connections and the thickness of the line shows the weight or importance of the connection. 
 
@@ -68,7 +69,7 @@ While training the network, neurons that are active together often, form a micro
 And *Learning* is remembering the patterns of those connections relative to the input data while training so that when the network encounters some input that resembles the learned patterns, it can make predictions based on the neuronal activations.
 
 > This is how you and I learn too. As a kid when we saw some color, we heard someone say "Red", and our brain did the necessary changes to the neural circuit's activation patterns, and now we know what "Red" means.  
-This is how we're learning right now, but I digress.  
+This is how you're learning right now, but I digress.  
 
 So we input some data into a neural network, which stimulates relevant neurons, they become active and output the prediction. If the network is trained on a dataset similar to or related to the input, that prediction is meaningful to us.
 
@@ -77,7 +78,7 @@ Well, we train a neural network to find the particular values of the variables, 
 
 **And how do we do that?**  
 In our dataset, we've got two things, the data (eg. images of cats) and the labels (color of the cats). The labels are the desired output we want from the network, they're the ground truth. When we input a piece of data and label from the dataset, the network outputs a prediction, a function then compares the label to the prediction, and tells the network how to change its weights and biases so that the prediction gets closer to the actual label. We call it the Cost or Loss function. The closer the output of the loss function is to zero, the closer the predictions are to the labels.  
-Let's explore the job of the *Loss function*.
+Let's explore the training of a neural network.
 
 ### • Gradient Descent
 
@@ -110,7 +111,7 @@ The gradient of the loss function is calculated by using the multivariable calcu
 All you need to know is this, the gradient of any function relative to a variable tells us how that function changes (increases or decreases in value) if we nudge that particular variable a little bit to the negative or positive side.  
 So when we calculate the gradient of the loss function relative to all the variables in the network, we are trying to know whether to subtract or add some value to those variables, i.e. weights and biases, so that the output of the loss function decreases, and in that process, it is minimized. That's all it does.
 
-But For the aficionados out there, here are the necessary equations used in the back-propagation algorithm to calculate the gradient of the loss function (again, I don't want you to be confused, so if you want to skip, just skip) -
+But for the aficionados out there, here are the necessary equations used in the back-propagation algorithm to calculate the gradient of the loss function (again, I don't want you to be confused, so if you want to skip, just skip) -
 
    - Error delta ( $\delta$ ) of loss function relative to the last layer ( $L$ ),
    **$$\delta^{L} = \bigtriangledown_a C\odot\sigma'(z^L)$$**  
